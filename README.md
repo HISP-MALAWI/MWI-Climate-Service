@@ -59,6 +59,16 @@ Provide a single date for `hazard_temporal_extent`, a single WorldPop year for
 (for example `dry_spell_hazard`), and a new `output_dataset_id`. Example
 workflow arguments:
 
+Heat stress uses the same threshold plugin, with maximum-temperature
+thresholds of 35/38/40 °C. The daily forecast hazard datasets now also include rainfall
+(`rainfall_hazard_forecast_daily`, thresholds ≥50/80/120 mm), wind
+(`wind_hazard_forecast_daily`, thresholds ≥10/15/20 m/s), and cold
+(`cold_hazard_forecast_daily`, thresholds ≤12/9/7 °C). Their corresponding
+population exposure templates are `rainfall_population_exposure_forecast_daily`,
+`wind_population_exposure_forecast_daily`, and
+`cold_population_exposure_forecast_daily` in
+`plugins/rasters/pop_exposure.yaml`.
+
 ```json
 {
   "process_id": "population_exposure_by_hazard",
