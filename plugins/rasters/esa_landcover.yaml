@@ -14,7 +14,7 @@
   ingestion:
     plugin: rasters.esa_landcover.EsaLandCoverPlugin
     params: {}
-  units: null
+  units: "1"
   resolution: 300m x 300m
   source: ESA CCI Land Cover v2
   source_url: https://cds.copernicus.eu/datasets/satellite-land-cover

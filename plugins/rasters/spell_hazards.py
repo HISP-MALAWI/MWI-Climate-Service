@@ -51,6 +51,9 @@ class SpellHazardPlugin(BaseDatasetPlugin):
         da = self._to_dataarray(raw, ctype, variable)
         if da.rio.crs is None:
             da = da.rio.write_crs(self.crs)
+        if not da.attrs.get("units"):
+            # Durations are in days; counts, day indices and the hazard class have no unit.
+            da.attrs["units"] = "d" if variable.endswith(("_spell_days", "_spell_length")) else "1"
         return normalize_period(
             da.astype("float32"), variable=variable, period=period_id, bbox=bbox
         )

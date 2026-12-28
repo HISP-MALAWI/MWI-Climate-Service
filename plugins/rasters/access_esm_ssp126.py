@@ -74,6 +74,8 @@ class AccessEsmSsp126Plugin(BaseDatasetPlugin):
         )
         da = da.rename({"lon": "x", "lat": "y"})
         da = da.astype("float32")
+        if not da.attrs.get("units"):
+            da.attrs["units"] = "mm" if self._variable == "pre" else "degC"
 
         result = da.to_dataset()
         result = result.expand_dims({"t": [np.datetime64(period_id)]})

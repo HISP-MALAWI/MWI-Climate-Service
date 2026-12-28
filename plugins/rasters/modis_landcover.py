@@ -142,6 +142,7 @@ class ModisLandCoverPlugin(BaseDatasetPlugin):
         # uint8 is undefined behaviour that only happens to produce 0.
         da = da.where(da < 255).fillna(0).astype("uint8")
 
+        da.attrs["units"] = "1"  # class codes
         ds = da.to_dataset(name=_VAR)
         ds = ds.expand_dims(time=[np.datetime64(f"{year}-01-01")])
         return ds.load()

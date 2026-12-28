@@ -104,5 +104,8 @@ class EsaLandCoverPlugin(BaseDatasetPlugin):
                     time=[np.datetime64(f"{year}-01-01", "ns")]
                 )
 
+            for name in ds.data_vars:
+                ds[name].attrs["units"] = "1"  # class codes
+
             ds = ds.load()
         return ds

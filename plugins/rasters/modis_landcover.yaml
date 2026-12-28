@@ -14,7 +14,7 @@
   ingestion:
     plugin: rasters.modis_landcover.ModisLandCoverPlugin
     params: {}
-  units: null
+  units: "1"
   resolution: 500m x 500m
   source: MODIS Terra+Aqua MCD12Q1 v061 — IGBP classification (LC_Type1)
   source_url: https://lpdaac.usgs.gov/products/mcd12q1v061/

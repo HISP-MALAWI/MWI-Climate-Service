@@ -204,6 +204,5 @@ class HazardForecastPlugin(BaseDatasetPlugin):
 
         da = da.rename({"lon": self.x_dim, "lat": self.y_dim})
         da = da.astype("float32")
-        if units := payload.get("units"):
-            da.attrs["units"] = units
+        da.attrs["units"] = payload.get("units") or "1"  # class codes
         return da
