@@ -127,6 +127,8 @@ class CamsEac4Plugin(BaseDatasetPlugin):
             da = da.rename(rename)
 
         da = da * 1e9  # kg/m³ → μg/m³
+        # Replaces the source's kg m**-3, which xarray keeps through the multiplication.
+        da.attrs["units"] = "μg m⁻³"
         ds = da.to_dataset(name=self.variable)
         ds = ds.expand_dims(time=[np.datetime64(period_id)])
         return ds.load()

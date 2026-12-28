@@ -89,4 +89,6 @@ class LocalNetCDFForecastPlugin(BaseDatasetPlugin):
     def fetch_period(self, period_id: str, bbox: list[float], **params) -> xr.Dataset:
         da = self._ds[self.source_variable].sel(time=period_id)
         da = da.rio.write_crs(self.crs)
+        if da.attrs.get("units") == "degrees Celsius":  # not a spelling the unit registry knows
+            da.attrs["units"] = "degC"
         return normalize_period(da, variable=self.variable, period=period_id, bbox=bbox)

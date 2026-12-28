@@ -122,6 +122,7 @@ class ClmsGppPlugin(BaseDatasetPlugin):
                 else:
                     os.environ[k] = v
 
+        da.attrs["units"] = "g C m⁻² day⁻¹"
         ds = da.to_dataset(name=_VAR)
         ds = ds.expand_dims(time=[np.datetime64(period_id)])
         ds = ds.load()

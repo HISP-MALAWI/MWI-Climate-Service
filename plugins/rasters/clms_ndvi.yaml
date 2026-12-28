@@ -13,7 +13,7 @@
   ingestion:
     plugin: rasters.clms_ndvi.ClmsNdviPlugin
     params: {}
-  units: null
+  units: "1"
   resolution: 300m x 300m
   source: Copernicus Land Monitoring Service — CLMS NDVI 300m v3
   source_url: https://land.copernicus.eu/global/products/ndvi

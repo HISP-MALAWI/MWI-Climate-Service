@@ -219,6 +219,7 @@ class ClmsPrimaryProductivityPlugin:
         if da.y.values[0] > da.y.values[-1]:
             da = da.isel(y=slice(None, None, -1))
 
+        da.attrs["units"] = "gC/m²/day"
         ds = da.to_dataset(name=self.variable)
         ds = ds.expand_dims({"t": [np.datetime64(day.isoformat(), "D")]})
         # Drop the stray scalar `crs` coord (value 0); the real CRS is carried by

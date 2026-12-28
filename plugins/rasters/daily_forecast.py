@@ -45,6 +45,29 @@ _TIMEOUT = 30
 _RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 _MAX_RETRIES = 3
 _BACKOFF_BASE_SECONDS = 2.0
+# The API states no units; these are the ones each variable is served in.
+_UNITS = {
+    "tmin": "°C",
+    "tmax": "°C",
+    "tmean": "°C",
+    "tp": "mm",
+    "rh2_mean": "%",
+    "rh2_max": "%",
+    "wind10_mean": "m/s",
+    "wind10_max": "m/s",
+    "psfc_mean": "Pa",
+    "sm_top": "1",
+    "soiltemp_mean": "°C",
+    "soiltemp_min": "°C",
+    "cldfra_mean": "1",
+    "pblh_mean": "m",
+    "frost_risk": "1",
+    "q2_mean": "kg/kg",
+    "tsk_mean": "°C",
+    "tsk_min": "°C",
+    "swdown_mean": "W/m^2",
+    "glw_mean": "W/m^2",
+}
 
 
 class DailyForecastPlugin(BaseDatasetPlugin):
@@ -210,6 +233,6 @@ class DailyForecastPlugin(BaseDatasetPlugin):
 
         da = da.rename({"lon": self.x_dim, "lat": self.y_dim})
         da = da.astype("float32")
-        if units := payload.get("units"):
+        if units := payload.get("units") or _UNITS.get(self._variable):
             da.attrs["units"] = units
         return da

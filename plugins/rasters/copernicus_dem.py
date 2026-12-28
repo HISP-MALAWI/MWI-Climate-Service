@@ -82,5 +82,6 @@ class CopernicusDemPlugin(BaseDatasetPlugin):
         merged = merge_arrays(arrays) if len(arrays) > 1 else arrays[0]
         merged = merged.astype(np.float32)
 
+        merged.attrs["units"] = "m"
         ds = merged.to_dataset(name="elevation")
         return ds
